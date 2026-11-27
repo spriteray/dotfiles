@@ -211,7 +211,7 @@ function global:autocmd(cppfilelist, scriptfilelist)
             vim.keymap.set('n', 'gi', vim.lsp.buf.implementation,  opts)
             vim.keymap.set('n', 'gr', vim.lsp.buf.references,     opts)
             vim.keymap.set('n', 'K',  vim.lsp.buf.hover,          opts)
-            vim.keymap.set('n', '<leader>rn', vim.lsp.buf.rename, opts)
+            vim.keymap.set('n', '<leader>cr', vim.lsp.buf.rename, opts)
             -- 关闭语义高亮，避免覆盖 colorscheme
             -- local client = vim.lsp.get_client_by_id(ev.data.client_id)
             -- if client then
