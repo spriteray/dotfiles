@@ -27,6 +27,21 @@ function vimgui.load(cppfilelist, scriptfilelist, scheme)
             'sindrets/diffview.nvim', opts = {},
         },
 
+        -- ── 弹出快捷键 ─────────────────────────────────────────────────────
+        {
+            'folke/which-key.nvim',
+            event = 'VeryLazy',
+            opts = {
+                -- 1. 布局：helix 是右下角紧凑悬浮窗，遮挡代码最少（可选 classic / modern / helix）
+                preset = 'modern',
+
+                -- 2. 延迟：盲打超过 300ms 停顿才弹窗，避免日常按键闪屏
+                delay = function(ctx)
+                    return ctx.plugin and 0 or 300
+                end,
+            },
+        },
+
         -- ── 彩虹括号 ───────────────────────────────────────────────────────
         {
             'luochen1990/rainbow',

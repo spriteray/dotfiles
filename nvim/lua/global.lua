@@ -202,20 +202,23 @@ function global:autocmd(cppfilelist, scriptfilelist)
     })
 
     -- LSP attach：快捷键 + 关闭语义高亮（合并两个 LspAttach）
+    -- LSP attach：快捷键 + 关闭语义高亮（合并两个 LspAttach）
     vim.api.nvim_create_autocmd('LspAttach', {
         group = vim.api.nvim_create_augroup('UserLspConfig', { clear = true }),
         callback = function(ev)
-            local opts = { buf = ev.buf }
-            vim.keymap.set('n', 'gd', vim.lsp.buf.definition,     opts)
-            vim.keymap.set('n', 'gD', vim.lsp.buf.declaration,    opts)
-            vim.keymap.set('n', 'gi', vim.lsp.buf.implementation,  opts)
-            vim.keymap.set('n', 'gr', vim.lsp.buf.references,     opts)
-            vim.keymap.set('n', 'K',  vim.lsp.buf.hover,          opts)
-            vim.keymap.set('n', '<leader>cr', vim.lsp.buf.rename, opts)
+            local map = function(lhs, rhs, desc)
+                vim.keymap.set('n', lhs, rhs, { buffer = ev.buf, desc = 'LSP: ' .. desc })
+            end
+            map('gd',         vim.lsp.buf.definition,     'Goto Definition')
+            map('gD',         vim.lsp.buf.declaration,    'Goto Declaration')
+            map('gi',         vim.lsp.buf.implementation, 'Goto Implementation')
+            map('gr',         vim.lsp.buf.references,     'Goto References')
+            map('K',          vim.lsp.buf.hover,          'Hover Documentation')
+            map('<leader>cr', vim.lsp.buf.rename,         'Rename Symbol')
             -- 关闭语义高亮，避免覆盖 colorscheme
             -- local client = vim.lsp.get_client_by_id(ev.data.client_id)
             -- if client then
-            --     client.server_capabilities.semanticTokensProvider = nil
+            --   client.server_capabilities.semanticTokensProvider = nil
             -- end
         end,
     })
