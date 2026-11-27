@@ -74,9 +74,9 @@ function develop.load(cppfilelist)
                 telescope.load_extension('ui-select')
 
                 local builtin = require('telescope.builtin')
-                vim.keymap.set({ 'n', 'v' }, '<C-p>',      builtin.find_files, {})
-                vim.keymap.set({ 'n', 'v' }, '<leader>fb', builtin.buffers,    {})
-                vim.keymap.set('n',          '<leader>ff', builtin.grep_string, {})
+                vim.keymap.set({ 'n', 'v' }, '<leader>ff', builtin.find_files,  { desc = 'Find files' })
+                vim.keymap.set({ 'n', 'v' }, '<leader>fb', builtin.buffers,     { desc = 'Find buffers' })
+                vim.keymap.set('n',          '<leader>fw', builtin.grep_string, { desc = 'Find word under cursor' })
                 vim.keymap.set({ 'n', 'v' }, '<leader>fs', function()
                     local data = global:selection()
                     if data == '' then
@@ -84,7 +84,7 @@ function develop.load(cppfilelist)
                     else
                         builtin.live_grep({ default_text = data })
                     end
-                end, {})
+                end, { desc = 'Live grep (with selection)' })
             end,
         },
 
@@ -92,7 +92,7 @@ function develop.load(cppfilelist)
         {
             'akinsho/toggleterm.nvim',
             opts = {
-                open_mapping = [[<F2>]],
+                open_mapping = [[<C-\>]],
                 direction    = 'float',
             },
         },
@@ -113,8 +113,8 @@ function develop.load(cppfilelist)
                     pattern  = cppfilelist,
                     callback = function()
                         local opts = { noremap = true, buf = 0, silent = true }
-                        vim.keymap.set('v', '<F3>', ':ClangFormat<cr>',       vim.tbl_extend('force', opts, { desc = 'CodeFormatV' }))
-                        vim.keymap.set('n', '<F3>', ':<C-u>ClangFormat<cr>',  vim.tbl_extend('force', opts, { desc = 'CodeFormatN' }))
+                        vim.keymap.set('v', '<leader>cf', ':ClangFormat<cr>',     vim.tbl_extend('force', opts, { desc = 'CodeFormatV' }))
+                        vim.keymap.set('n', '<leader>cf', ':<C-u>ClangFormat<cr>', vim.tbl_extend('force', opts, { desc = 'CodeFormatN' }))
                     end,
                 })
             end,
