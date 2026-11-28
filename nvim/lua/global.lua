@@ -209,11 +209,6 @@ function global:autocmd(cppfilelist, scriptfilelist)
             local map = function(lhs, rhs, desc)
                 vim.keymap.set('n', lhs, rhs, { buffer = ev.buf, desc = 'LSP: ' .. desc })
             end
-            map('gd',         vim.lsp.buf.definition,     'Goto Definition')
-            map('gD',         vim.lsp.buf.declaration,    'Goto Declaration')
-            map('gi',         vim.lsp.buf.implementation, 'Goto Implementation')
-            map('gr',         vim.lsp.buf.references,     'Goto References')
-            map('K',          vim.lsp.buf.hover,          'Hover Documentation')
             map('<leader>cr', vim.lsp.buf.rename,         'Rename Symbol')
             -- 关闭语义高亮，避免覆盖 colorscheme
             -- local client = vim.lsp.get_client_by_id(ev.data.client_id)
