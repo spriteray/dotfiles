@@ -1,137 +1,55 @@
-# Starship - p10k lean style
-# 配色跟随终端主题：只用 ANSI 名称与文字属性，不写死 hex
-# 字体要求：Nerd Font v3（Maple Mono NF 完全兼容）
-
-format = "$os$directory$git_branch$git_status$character"
-right_format = "$time"
 
 add_newline = false
+format = '$directory$git_branch$git_state$python$git_status$character'
 
-# 配色约定
-#   （无颜色）  终端默认前景，配 bold 做强调
-#   dimmed      终端默认前景调暗，用于次要文本
-#   blue        路径、提示符
-#   green       git 分支
-#   purple      git 状态（ANSI magenta，Starship 里叫 purple）
-#   red         错误、只读
-#   yellow      时间
-# 避免使用 black / white / bright-*：浅深主题切换时会失效，
-
-# -- OS 图标 ------------------------------------------------------------------
-
-[os]
-format = "[$symbol]($style) "
-style = "bold"
-disabled = false
-
-[os.symbols]
-Macos   = "󰀵"
-Ubuntu  = "󰕈"
-Debian  = "󰣚"
-Fedora  = "󰣛"
-Arch    = "󰣇"
-Windows = "󰍲"
-Unknown = "󱚝"
-
-
-# -- 目录 ---------------------------------------------------------------------
-
+# 目录：跟随终端主题的标准 blue
 [directory]
-format = "[󰉋 $path]($style)[$read_only]($read_only_style)"
-style = "bold blue"
-read_only = " 󰌾"
-read_only_style = "bold red"
-truncation_length = 3
+format = '[$path]($style)'
+style = 'bold blue'
 truncate_to_repo = false
-home_symbol = "~"
+#truncation_symbol = "\uf141/"
+truncation_length = 3          # 末尾完整保留 2 级（若宽屏为主可改为 3）
+fish_style_pwd_dir_length = 1  # 父目录压缩为首字母（若想辨识度更高可改为 2）
 
-
-# -- Git 分支 -----------------------------------------------------------------
-
+# Git 分支：跟随终端主题的标准 green
 [git_branch]
-format = "[ on ](dimmed)[$symbol$branch]($style)"
-symbol = "ψ "
-style = "bold green"
-truncation_length = 30
-truncation_symbol = "…"
+format = ' [\($branch\)]($style)'
+style = 'green'
 
-[git_status]
-format = '([$all_status$ahead_behind]($style))'
-#style = "bold purple"
-style = "bold red"
-conflicted  = "~"
-ahead       = "⇡${count}"
-behind      = "⇣${count}"
-diverged    = "⇕⇡${ahead_count}⇣${behind_count}"
-untracked   = "?"
-stashed     = ""
-modified    = "!"
-staged      = "+"
-renamed     = "»"
-deleted     = "✘"
+# Git 进行中状态（仅在 rebase / merge / cherry-pick / bisect 时出现）
+[git_state]
+format = ' [$state]($style)( [$progress_current/$progress_total](dimmed))'
+style = 'yellow'
+rebase = '↻ rebase'
+merge = '⑂ merge'
+revert = '↩ revert'
+cherry_pick = '✦ cherry'
+bisect = '⌖ bisect'
+am = '✉ am'
+am_or_rebase = '↻ am/rebase'
 
-
-# -- 右侧：执行时间 -----------------------------------------------------------
-
-[cmd_duration]
-disabled = true
-
-[time]
-format = "[ at ](dimmed)[⊙ $time]($style) "
-style = "yellow"
-disabled = false
-time_format = "%H:%M:%S"
-
-
-# -- 填充 ---------------------------------------------------------------------
-
-[fill]
-disabled = true
-
-
-# -- 提示符 -------------------------------------------------------------------
-
-[character]
-success_symbol = " [❯](blue bold)"
-error_symbol   = " [❯](red bold)"
-vimcmd_symbol  = " [❮](blue bold)"
-
-
-# -- 关闭不需要的模块 ---------------------------------------------------------
-
-[username]
-disabled = true
-
-[hostname]
-disabled = true
-
-[battery]
-disabled = true
-
-[package]
-disabled = true
-
-[nodejs]
-disabled = true
-
+# Python 虚拟环境
 [python]
-disabled = true
+format = '( [\[$virtualenv\]]($style))'
+style = 'purple'
 
-[rust]
-disabled = true
+# Git 状态：保留 muse 原版符号，拆分本地变更与远端同步两组，均随终端主题变色
+[git_status]
+format = '( $staged$modified$deleted$renamed$conflicted$untracked)( $stashed)( $ahead_behind)'
+staged = '[✚](green)'
+modified = '[✹](red)'
+deleted = '[✖](purple)'
+renamed = '[➜](cyan)'
+conflicted = '[═](red)'
+untracked = '[◇](yellow)'
+stashed = '[⚑](cyan)'
+ahead = '[⇡${count}](green)'
+behind = '[⇣${count}](red)'
+diverged = '[⇕⇡${ahead_count}⇣${behind_count}](red)'
+up_to_date = ''
 
-[golang]
-disabled = true
-
-[cmake]
-disabled = true
-
-[c]
-disabled = true
-
-[java]
-disabled = true
-
-[lua]
-disabled = true
+# 提示符号：呼应目录用 blue，报错切 red
+[character]
+success_symbol = ' [❯](bold blue)'
+error_symbol = ' [❯](bold red)'
 
