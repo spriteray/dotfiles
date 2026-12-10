@@ -13,7 +13,8 @@ fish_style_pwd_dir_length = 1  # 父目录压缩为首字母（若想辨识度�
 
 # Git 分支：跟随终端主题的标准 green
 [git_branch]
-format = ' [\($branch\)]($style)'
+symbol = "\ue725 "
+format = ' [$symbol$branch]($style)'
 style = 'green'
 
 # Git 进行中状态（仅在 rebase / merge / cherry-pick / bisect 时出现）
@@ -30,7 +31,8 @@ am_or_rebase = '↻ am/rebase'
 
 # Python 虚拟环境
 [python]
-format = '( [\[$virtualenv\]]($style))'
+symbol = "\ue73c "
+format = '( [$symbol$virtualenv]($style))'
 style = 'purple'
 
 # Git 状态：保留 muse 原版符号，拆分本地变更与远端同步两组，均随终端主题变色
