@@ -1,6 +1,6 @@
 local vimgui = {}
 
-function vimgui.load(cppfilelist, scriptfilelist, scheme)
+function vimgui.load(cppfilelist, scriptfilelist)
     return {
 
         -- ── 启动页 ─────────────────────────────────────────────────────────
@@ -14,7 +14,7 @@ function vimgui.load(cppfilelist, scriptfilelist, scheme)
                     week_header = { enable = true },
                     project     = { enable = false },
                 },
-                hide = {                    -- 修复：原来变量未加引号
+                hide = {
                     statusline = true,
                     tabline    = true,
                     winbar     = true,
@@ -57,7 +57,7 @@ function vimgui.load(cppfilelist, scriptfilelist, scheme)
         {
             'lukas-reineke/indent-blankline.nvim',
             main = 'ibl',
-            ft   = cppfilelist,             -- 修复：原来 scriptsfilelist 拼写错误，且多余
+            ft   = cppfilelist,
             opts = {
                 scope = {
                     enabled    = true,

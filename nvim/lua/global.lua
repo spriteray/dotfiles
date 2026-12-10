@@ -202,7 +202,6 @@ function global:autocmd(cppfilelist, scriptfilelist)
     })
 
     -- LSP attach：快捷键 + 关闭语义高亮（合并两个 LspAttach）
-    -- LSP attach：快捷键 + 关闭语义高亮（合并两个 LspAttach）
     vim.api.nvim_create_autocmd('LspAttach', {
         group = vim.api.nvim_create_augroup('UserLspConfig', { clear = true }),
         callback = function(ev)

@@ -14,10 +14,10 @@ function plugins.init(rootpath)
 end
 
 -- ── 加载所有插件 ───────────────────────────────────────────────────────────
-function plugins.load(rootpath, cppfilelist, scriptfilelist, scheme)
+function plugins.load(rootpath, cppfilelist, scriptfilelist)
     require('lazy').setup({
         require('colorscheme').load(),
-        require('vimgui').load(cppfilelist, scriptfilelist, scheme),
+        require('vimgui').load(cppfilelist, scriptfilelist),
         require('develop').load(cppfilelist),
     }, {
         root     = rootpath,
