@@ -50,25 +50,30 @@ if command -v fzf >/dev/null; then
     source <(fzf --zsh) # fzf版本>0.50
 fi
 
-# 配色方案跟着终端走
+# 配色方案跟着终端走（整行反显，深/浅色主题通用）
 export FZF_DEFAULT_OPTS="
   --color=16
   --color=bg:-1,bg+:-1,gutter:-1,preview-bg:-1
-  --color=fg+:-1:bold,hl:blue,hl+:blue:bold
+  --color=fg+:-1:reverse,hl:blue,hl+:-1:bold:reverse:underline
   --color=pointer:red,marker:green,prompt:red,info:yellow
-  --border=rounded --height=60% --layout=reverse
+  --pointer='❯' --border=rounded --height=60% --layout=reverse
 "
 
 # ==========================================
-# 5. 外观与别名 (Solarized Light)
+# 5. 外观与别名 (全工具跟随终端 ANSI 配色)
 # ==========================================
-if [[ -f "$HOME/.dircolors-solarized/dircolors.ansi-light" ]]; then
-    eval "$(dircolors -b $HOME/.dircolors-solarized/dircolors.ansi-light)"
-fi
+# 通用 ANSI 8 色 LS_COLORS（同时作用于 ls / eza 文件名 / fd / fzf-tab）
+# di=目录(粗蓝) ln=软链(青) ex=可执行(粗绿) or/mi=断链(粗红)
+# pi=管道(黄) so=socket(紫) bd/cd=设备(粗黄)
+export LS_COLORS="di=1;34:ln=36:so=35:pi=33:ex=1;32:bd=1;33:cd=1;33:su=37;41:sg=30;43:tw=30;42:ow=34;42:or=1;31:mi=1;31:*.tar=31:*.tgz=31:*.zip=31:*.gz=31:*.bz2=31:*.xz=31:*.7z=31:*.zst=31"
+
+# eza 扩展列配色（仅覆盖元数据列，全部走标准 ANSI，压掉刺眼的日期纯蓝/荧光青）
+# da=日期(青色; 想更低调可改 da=2 暗淡前景色)  sn/sb=文件大小(绿)  uu/gu=用户组(黄)
+export EZA_COLORS="da=36:sn=32:sb=32:uu=33:gu=33:un=33:gn=33"
 
 # 使用 eza 替代 ls (如果已安装)
 if command -v eza >/dev/null; then
-    alias ls='COLUMNS=$(($(tput cols) - 16)) eza --group --time-style=long-iso --icons'
+    alias ls='COLUMNS=$(($(tput cols) - 10)) eza --group --time-style=long-iso --icons'
 fi
 
 alias ll='ls -l'
@@ -84,11 +89,19 @@ fi
 # ==========================================
 # 6. fzf-tab & 补全样式深度集成
 # ==========================================
+
+# 补全菜单颜色继承 LS_COLORS（跟终端主题同步）
+zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
+
+# 针对tab 补全
+zstyle ':fzf-tab:*' use-fzf-default-opts yes
+zstyle ':fzf-tab:*' fzf-flags --border=none
+
 # 针对 kill 进程的预览
 zstyle ':fzf-tab:complete:kill:argument-rest' fzf-preview 'ps --pid=$word -o cmd --no-headers -w -w'
 zstyle ':fzf-tab:complete:kill:argument-rest' fzf-flags '--preview-window=down:3:wrap'
 
-# 针对 cd 目录的预览 (Solarized 风格)
+# 针对 cd 目录的预览
 zstyle ':fzf-tab:complete:cd:*' fzf-preview 'eza -1 --color=always $realpath'
 
 # 强制补全缓存路径
