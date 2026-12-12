@@ -8,14 +8,14 @@ local profile = {
         light = { scheme = 'solarized', lualine = 'auto' },
         -- dark  = { scheme = 'nightfox',  lualine = 'auto' },
         --dark = { scheme = 'ayu', lualine = 'auto' },
-        dark = { scheme = 'catppuccin', lualine = 'auto' },
+        dark = { scheme = 'catppuccin-mocha', lualine = 'auto' },
         -- light = { scheme = 'ayu', lualine = 'auto' },
     },
 }
 
 -- ── 文件类型 ───────────────────────────────────────────────────────────────
 local cppfilelist    = { 'cpp', 'c', 'h', 'cc', 'hpp', 'objc' }
-local scriptfilelist = { 'py', 'lua' }
+local scriptfilelist = { 'python', 'lua', 'cmake', 'sh' }
 
 -- ── 插件根目录 ─────────────────────────────────────────────────────────────
 local pluginpath = vim.fn.stdpath('data') .. '/plugin'

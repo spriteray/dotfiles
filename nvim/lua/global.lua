@@ -161,9 +161,9 @@ function global:autocmd(cppfilelist, scriptfilelist)
     vim.api.nvim_create_user_command('AS', function() self:clangd_switch('split') end, {})
     vim.api.nvim_create_user_command('AT', function() self:clangd_switch('tabedit') end, {})
 
+    local allfiles = {}
     -- cpp/script 文件：软 tab + 行末空白高亮
     local editgroup = vim.api.nvim_create_augroup('FileEditSettings', { clear = true })
-    local allfiles = {}
     vim.list_extend(allfiles, cppfilelist)
     vim.list_extend(allfiles, scriptfilelist)
 
@@ -173,8 +173,30 @@ function global:autocmd(cppfilelist, scriptfilelist)
         callback = function()
             vim.opt_local.softtabstop = 4
             vim.opt_local.expandtab   = true
-            vim.api.nvim_set_hl(0, 'WhitespaceEOF', { bg = 'grey' })
-            vim.fn.matchadd('WhitespaceEOF', [[\s\+$]])
+        end,
+    })
+
+    -- 行尾多余空格高亮（直接复用 allfiles）
+    vim.api.nvim_create_autocmd('ColorScheme', {
+        group    = editgroup,
+        callback = function()
+            local err = vim.api.nvim_get_hl(0, { name = 'DiagnosticWarn', link = false })
+            vim.api.nvim_set_hl(0, 'TrailingWhitespace', {
+                bg = err.fg or '#dc322f',
+                ctermbg = 'red',
+            })
+        end,
+    })
+    vim.api.nvim_create_autocmd({ 'FileType', 'BufWinEnter', 'WinEnter' }, {
+        group    = editgroup,
+        callback = function()
+            local enable = vim.bo.buftype == '' and vim.tbl_contains(allfiles, vim.bo.filetype)
+            if enable and not vim.w.trailing_ws_match then
+                vim.w.trailing_ws_match = vim.fn.matchadd('TrailingWhitespace', [[\s\+\%#\@<!$]])
+            elseif not enable and vim.w.trailing_ws_match then
+                pcall(vim.fn.matchdelete, vim.w.trailing_ws_match)
+                vim.w.trailing_ws_match = nil
+            end
         end,
     })
 
