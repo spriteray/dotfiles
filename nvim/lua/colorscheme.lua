@@ -9,7 +9,17 @@ function colorscheme.load()
         -- solarized
         {
             'maxmx03/solarized.nvim',
-            opts = { theme = 'neovim' },
+            opts = {
+                theme = 'neovim',
+                on_highlights = function()
+                    if vim.o.background == 'light' then
+                        return {
+                            Whitespace = { fg = '#d6d0be' }, -- 想要几乎隐身可改回 '#eee8d5'
+                        }
+                    end
+                    return {}
+                end,
+            },
         },
 
         -- nightfox
@@ -94,19 +104,6 @@ end
 -- ── 应用配色（随终端 background 自动切换） ────────────────────────────────
 function colorscheme.apply_scheme(schemes)
     local group = vim.api.nvim_create_augroup('UserColorScheme', { clear = true })
-
-    -- Solarized Light 专属高亮修正：每次切回浅色都生效
-    vim.api.nvim_create_autocmd('ColorScheme', {
-        group    = group,
-        pattern  = 'solarized',
-        callback = function()
-            if vim.o.background == 'light' then
-                vim.api.nvim_set_hl(0, 'NonText',    { fg = '#93a1a1', ctermfg = 246 })
-                vim.api.nvim_set_hl(0, 'SpecialKey', { fg = '#93a1a1', ctermfg = 246 })
-                vim.api.nvim_set_hl(0, 'Whitespace', { fg = '#eee8d5' })
-            end
-        end,
-    })
 
     -- 监听终端 OSC 11 探测结果及运行中切深/浅色
     vim.api.nvim_create_autocmd('OptionSet', {
