@@ -49,6 +49,13 @@ function colorscheme.load()
 
         -- claude
         'ThorstenRhau/token',
+
+        -- catppuccin
+        {
+            "catppuccin/nvim",
+            name = "catppuccin",
+            priority = 1000
+        },
     }
 end
 

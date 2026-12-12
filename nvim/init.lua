@@ -6,8 +6,9 @@ local profile = {
     color_scheme = {
         -- lualine 默认 'auto' 跟随主配色；若某个主题下观感不理想，可显式指定（如 'solarized_light' / 'nightfox'）
         light = { scheme = 'solarized', lualine = 'auto' },
-        dark  = { scheme = 'nightfox',  lualine = 'auto' },
-        -- light = { scheme = 'tokyonight', lualine = 'auto' },
+        -- dark  = { scheme = 'nightfox',  lualine = 'auto' },
+        --dark = { scheme = 'ayu', lualine = 'auto' },
+        dark = { scheme = 'catppuccin', lualine = 'auto' },
         -- light = { scheme = 'ayu', lualine = 'auto' },
     },
 }
