@@ -73,11 +73,13 @@ end
 
 -- ── 获取 visual 选中文本 ───────────────────────────────────────────────────
 function global:selection()
-    vim.cmd('noau normal! "vy"')
-    local text = vim.fn.getreg('v')
-    vim.fn.setreg('v', {})
-    text = string.gsub(text, '\n', '')
-    return #text > 0 and text or ''
+    local mode = vim.fn.mode()
+    if mode ~= 'v' and mode ~= 'V' and mode ~= vim.keycode('<C-v>') then
+        return ''
+    end
+
+    local lines = vim.fn.getregion(vim.fn.getpos('v'), vim.fn.getpos('.'), { type = mode })
+    return table.concat(lines, ' ')
 end
 
 return global

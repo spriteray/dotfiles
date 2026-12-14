@@ -28,12 +28,12 @@ local function options()
     vim.opt.backup     = false
     vim.opt.writebackup = false
     vim.opt.swapfile   = false
+    vim.opt.undofile   = true
 
     -- ── 搜索 ───────────────────────────────────────────────────────────────────
     vim.opt.incsearch  = true
     vim.opt.ignorecase = true
     vim.opt.smartcase  = true
-    vim.opt.syntax     = 'on'
 
     -- ── UI ────────────────────────────────────────────────────────────────────
     vim.opt.number         = true
