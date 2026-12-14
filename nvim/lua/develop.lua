@@ -36,11 +36,17 @@ function develop.load(cppfilelist)
             'nvim-telescope/telescope.nvim',
             dependencies = {
                 'nvim-lua/plenary.nvim',
-                'BurntSushi/ripgrep',
                 'nvim-telescope/telescope-ui-select.nvim',
                 'nvim-telescope/telescope-fzf-native.nvim',
             },
-            build = function() global:install('ripgrep') end,
+            build = function()
+                global:install({
+                    cmd  = 'rg',
+                    brew = 'ripgrep',
+                    apt  = 'ripgrep',
+                    yum  = 'ripgrep',
+                })
+            end,
             config = function()
                 local telescope = require('telescope')
                 telescope.setup({
@@ -95,29 +101,6 @@ function develop.load(cppfilelist)
                 open_mapping = [[<C-\>]],
                 direction    = 'float',
             },
-        },
-
-        -- ── clang-format ───────────────────────────────────────────────────
-        {
-            'rhysd/vim-clang-format', ft = cppfilelist,
-            init = function()
-				global:install( {
-					cmd  = 'clang-format',
-					brew = 'clang-format',
-					apt  = 'clang-format',
-					yum  = 'clang-tools-extra',
-				})
-			end,
-            config = function()
-                vim.api.nvim_create_autocmd('FileType', {
-                    pattern  = cppfilelist,
-                    callback = function()
-                        local opts = { noremap = true, buf = 0, silent = true }
-                        vim.keymap.set('v', '<leader>cf', ':ClangFormat<cr>',     vim.tbl_extend('force', opts, { desc = 'CodeFormatV' }))
-                        vim.keymap.set('n', '<leader>cf', ':<C-u>ClangFormat<cr>', vim.tbl_extend('force', opts, { desc = 'CodeFormatN' }))
-                    end,
-                })
-            end,
         },
 
         -- ── asyncrun ───────────────────────────────────────────────────────

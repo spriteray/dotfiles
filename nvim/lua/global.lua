@@ -229,7 +229,7 @@ function global:autocmd(cppfilelist, scriptfilelist)
         end,
     })
 
-    -- LSP attach：快捷键 + 关闭语义高亮（合并两个 LspAttach）
+    -- LSP 快捷键
     vim.api.nvim_create_autocmd('LspAttach', {
         group = vim.api.nvim_create_augroup('UserLspConfig', { clear = true }),
         callback = function(ev)
@@ -239,11 +239,18 @@ function global:autocmd(cppfilelist, scriptfilelist)
             map('<leader>cr', vim.lsp.buf.rename,       'Rename Symbol')
             map('gd', vim.lsp.buf.definition,           'Goto Definition')
             map('gD', vim.lsp.buf.declaration,          'Goto Declaration')
-            -- 关闭语义高亮，避免覆盖 colorscheme
-            -- local client = vim.lsp.get_client_by_id(ev.data.client_id)
-            -- if client then
-            --   client.server_capabilities.semanticTokensProvider = nil
-            -- end
+
+            local client = vim.lsp.get_client_by_id(ev.data.client_id)
+            if client and client.name == 'clangd' then
+                vim.keymap.set({ 'n', 'x' }, '<leader>cf', function()
+                    -- 字符选区和块选区都按整行格式化
+                    local mode = vim.fn.mode()
+                    if mode == 'v' or mode == '\22' then
+                        vim.cmd('normal! V')
+                    end
+                    vim.lsp.buf.format({ name = 'clangd', timeout_ms = 3000 })
+                end, { buffer = ev.buf, desc = 'LSP: Format C++ code' })
+            end
         end,
     })
 
