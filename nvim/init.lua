@@ -21,13 +21,12 @@ local scriptfilelist = { 'python', 'lua', 'cmake', 'sh' }
 local pluginpath = vim.fn.stdpath('data') .. '/plugin'
 
 -- ── 启动顺序 ───────────────────────────────────────────────────────────────
-global:init()                                         -- 1. 全局平台信息
-require('basic')                                      -- 2. 基础 vim 选项
-global:diagnostic()                                   -- 3. 诊断 UI 配置
+global:init()
+require('basic').setup(cppfilelist, scriptfilelist)
+require('lsp').setup()
 
 local plugins = require('plugins')
-plugins.init(pluginpath)                              -- 4. 初始化 lazy.nvim
-plugins.load(pluginpath, cppfilelist, scriptfilelist) -- 5. 加载所有插件
+plugins.init(pluginpath)
+plugins.load(pluginpath, cppfilelist, scriptfilelist)
 
-global:register(cppfilelist, scriptfilelist)          -- 6. 快捷键 & autocmd
-scheme.apply_scheme(profile.color_scheme)             -- 7. 应用配色
+scheme.apply_scheme(profile.color_scheme)

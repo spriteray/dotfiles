@@ -18,6 +18,7 @@ function plugins.load(rootpath, cppfilelist, scriptfilelist)
     require('lazy').setup({
         require('colorscheme').load(),
         require('vimgui').load(cppfilelist, scriptfilelist),
+        require('lsp').load(),
         require('develop').load(cppfilelist),
     }, {
         root     = rootpath,
