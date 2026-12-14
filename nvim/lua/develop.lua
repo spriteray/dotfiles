@@ -212,7 +212,6 @@ function develop.load(cppfilelist)
             event = 'InsertEnter',                      -- 只有进入插入模式才加载，省内存
             dependencies = {
                 'hrsh7th/cmp-nvim-lsp',
-                'L3MON4D3/LuaSnip',                     -- 代码片段引擎
                 'onsails/lspkind.nvim',
             },
             config = function()
@@ -226,12 +225,12 @@ function develop.load(cppfilelist)
                             ellipsis_char = '...',      -- 截断后缀
                             show_labelDetails = true,   -- 在较新的 nvim-cmp 中，可以把函数参数单列出来显示
                             menu = {
-                                nvim_lsp = '●', buffer = '○', path = '󰉋', luasnip  = '⋗',
+                                nvim_lsp = '●', buffer = '○', path = '󰉋',
                             },
                         }),
                     },
                     snippet = {
-                        expand = function(args) require('luasnip').lsp_expand(args.body) end,
+                        expand = function(args) vim.snippet.expand(args.body) end,
                     },
                     mapping = cmp.mapping.preset.insert({
                         ['<C-b>']     = cmp.mapping.scroll_docs(-4),
