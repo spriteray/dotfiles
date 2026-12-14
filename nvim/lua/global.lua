@@ -1,5 +1,10 @@
 local global = {}
 
+-- 判断当前缓冲区是否为指定类型的普通文件
+function global:is_filetype(filetypes)
+    return vim.bo.buftype == '' and vim.tbl_contains(filetypes, vim.bo.filetype)
+end
+
 -- ── 平台信息 ───────────────────────────────────────────────────────────────
 function global:init()
     self.os_name   = vim.uv.os_uname().sysname
@@ -190,7 +195,7 @@ function global:autocmd(cppfilelist, scriptfilelist)
     vim.api.nvim_create_autocmd({ 'FileType', 'BufWinEnter', 'WinEnter' }, {
         group    = editgroup,
         callback = function()
-            local enable = vim.bo.buftype == '' and vim.tbl_contains(allfiles, vim.bo.filetype)
+            local enable = self:is_filetype(allfiles)
             if enable and not vim.w.trailing_ws_match then
                 vim.w.trailing_ws_match = vim.fn.matchadd('TrailingWhitespace', [[\s\+\%#\@<!$]])
             elseif not enable and vim.w.trailing_ws_match then
@@ -200,11 +205,12 @@ function global:autocmd(cppfilelist, scriptfilelist)
         end,
     })
 
-    -- 保存时自动清除行末空白
+    -- 仅清理启用了行末空白高亮的文件类型
     vim.api.nvim_create_autocmd('BufWritePre', {
         group = editgroup,
         pattern = '*',
         callback = function()
+            if not self:is_filetype(allfiles) then return end
             local view = vim.fn.winsaveview()
             vim.cmd([[keeppatterns %s/\s\+$//e]])
             vim.fn.winrestview(view)
