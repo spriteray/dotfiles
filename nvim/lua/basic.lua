@@ -47,7 +47,7 @@ local function options()
     vim.opt.showmatch      = true
     vim.opt.scrolloff      = 3
     vim.opt.sidescrolloff  = 3
-    vim.opt.updatetime     = 500        -- 加快 CursorHold 触发
+    vim.opt.updatetime     = 500
 
     -- ── 折叠 ───────────────────────────────────────────────────────────────────
     vim.opt.foldenable  = true

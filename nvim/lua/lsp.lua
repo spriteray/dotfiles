@@ -33,7 +33,7 @@ local function diagnostic()
                 [vim.diagnostic.severity.INFO]  = '',
             },
         },
-        virtual_text    = false,
+        virtual_text    = true,
         underline       = true,
         update_in_insert = false,
     })
@@ -74,17 +74,6 @@ function lsp.setup()
         end,
     })
 
-    -- 光标停留时在底部显示诊断信息
-    vim.api.nvim_create_autocmd('CursorHold', {
-        group = group,
-        callback = function()
-            local lnum = vim.api.nvim_win_get_cursor(0)[1] - 1
-            local diagnostics = vim.diagnostic.get(0, { lnum = lnum })
-            if #diagnostics > 0 then
-                vim.api.nvim_echo({ { diagnostics[1].message, 'Normal' } }, false, {})
-            end
-        end,
-    })
 end
 
 -- 在 nvim-lspconfig 加载后配置并启用 clangd
