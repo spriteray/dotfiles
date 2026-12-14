@@ -17,7 +17,7 @@ local function clangd_switch(split_cmd)
                 return
             end
             if split_cmd then vim.cmd(split_cmd) end
-            vim.cmd('edit ' .. vim.uri_to_fname(result))
+            vim.cmd('edit ' .. vim.fn.fnameescape(vim.uri_to_fname(result)))
         end
     )
 end
@@ -33,7 +33,9 @@ local function diagnostic()
                 [vim.diagnostic.severity.INFO]  = '',
             },
         },
-        virtual_text    = true,
+        -- 当前行在下方展开诊断，其他行保留行尾提示
+        virtual_text    = { current_line = false },
+        virtual_lines   = { current_line = true },
         underline       = true,
         update_in_insert = false,
     })
