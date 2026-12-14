@@ -69,16 +69,11 @@ function colorscheme.load()
     }
 end
 
--- ── 按当前 background 应用主配色与 lualine 主题 ───────────────────────────
+-- ── 按当前 background 应用配色 ───────────────────────────────────────────
 local function apply_by_background(schemes)
     if applying then return end
 
-    local entry = schemes[vim.o.background] or schemes.light or schemes.dark
-    if not entry then return end
-
-    -- 同时兼容纯字符串 ('solarized') 和表 ({ scheme = 'solarized', lualine = 'auto' })
-    local target_scheme  = type(entry) == 'table' and entry.scheme  or entry
-    local target_lualine = (type(entry) == 'table' and entry.lualine) or 'auto'
+    local target_scheme = schemes[vim.o.background] or schemes.light or schemes.dark
     if not target_scheme then return end
 
     applying = true
@@ -87,17 +82,6 @@ local function apply_by_background(schemes)
 
     if not ok then
         vim.notify('colorscheme ' .. target_scheme .. ' not found: ' .. tostring(err), vim.log.levels.WARN)
-        return
-    end
-
-    -- 同步更新 lualine 主题（通过 get_config 保留原有的 sections / tabline 配置）
-    local ok_ll, lualine = pcall(require, 'lualine')
-    if ok_ll then
-        local cfg = lualine.get_config()
-        if cfg and cfg.options and cfg.options.theme ~= target_lualine then
-            cfg.options.theme = target_lualine
-            lualine.setup(cfg)
-        end
     end
 end
 

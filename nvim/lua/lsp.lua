@@ -5,7 +5,7 @@ local global = require('global')
 -- ── clangd 头文件/源文件互跳 ──────────────────────────────────────────────
 local function clangd_switch(split_cmd)
     local bufnr = vim.api.nvim_get_current_buf()
-    local params = { uri = vim.uri_from_bufnr(bufnr) }
+    local params = { uri = vim.uri.from_buf(bufnr) }
     vim.lsp.buf_request(bufnr, 'textDocument/switchSourceHeader', params,
         function(err, result)
             if err then
@@ -17,7 +17,7 @@ local function clangd_switch(split_cmd)
                 return
             end
             if split_cmd then vim.cmd(split_cmd) end
-            vim.cmd('edit ' .. vim.fn.fnameescape(vim.uri_to_fname(result)))
+            vim.cmd('edit ' .. vim.fn.fnameescape(vim.uri.to_fname(result)))
         end
     )
 end
@@ -67,7 +67,7 @@ function lsp.setup()
                 vim.keymap.set({ 'n', 'x' }, '<leader>cf', function()
                     -- 字符选区和块选区都按整行格式化
                     local mode = vim.fn.mode()
-                    if mode == 'v' or mode == '\22' then
+                    if mode == 'v' or mode == vim.keycode('<C-v>') then
                         vim.cmd('normal! V')
                     end
                     vim.lsp.buf.format({ name = 'clangd', timeout_ms = 3000 })

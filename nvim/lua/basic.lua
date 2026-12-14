@@ -8,30 +8,22 @@ local function options()
     -- ── 编辑行为 ───────────────────────────────────────────────────────────────
     vim.opt.mouse       = 'a'
     vim.opt.mousemodel  = 'popup'
-    vim.opt.selection   = 'inclusive'
-    vim.opt.magic       = true
-    vim.opt.wildmenu    = true
     vim.opt.completeopt = { 'menu', 'menuone', 'noselect', 'longest' }
     vim.opt.formatoptions = 'tcqmM'
-    vim.opt.autoindent  = true
     vim.opt.smartindent = true
     vim.opt.whichwrap:append('b,s,<,>,[,],h,l')
 
     -- ── Tab / 缩进 ─────────────────────────────────────────────────────────────
     vim.opt.tabstop    = 4
     vim.opt.shiftwidth = 4
-    vim.opt.showtabline = 1
 
     -- ── 文件 ───────────────────────────────────────────────────────────────────
-    vim.opt.autoread   = true
     vim.opt.autowrite  = true
-    vim.opt.backup     = false
     vim.opt.writebackup = false
     vim.opt.swapfile   = false
     vim.opt.undofile   = true
 
     -- ── 搜索 ───────────────────────────────────────────────────────────────────
-    vim.opt.incsearch  = true
     vim.opt.ignorecase = true
     vim.opt.smartcase  = true
 
@@ -39,21 +31,17 @@ local function options()
     vim.opt.number         = true
     vim.opt.cursorline     = true
     vim.opt.splitbelow     = true
-    vim.opt.splitright     = false
     vim.opt.termguicolors  = true
     vim.opt.showmode       = false
     vim.opt.signcolumn     = 'yes'
-    vim.opt.ruler          = true
     vim.opt.showmatch      = true
     vim.opt.scrolloff      = 3
     vim.opt.sidescrolloff  = 3
     vim.opt.updatetime     = 500
 
     -- ── 折叠 ───────────────────────────────────────────────────────────────────
-    vim.opt.foldenable  = true
     vim.opt.foldlevel   = 100
     vim.opt.foldmethod  = 'indent'
-    vim.opt.foldexpr    = ''
 
     -- ── 不可见字符 ─────────────────────────────────────────────────────────────
     vim.opt.list = true
@@ -105,7 +93,7 @@ local function keymap()
     k('n', '<leader>fd', '<cmd>set ff=dos<cr>', { desc = 'Set File-Format DOS' })
     k('n', '<leader>fu', '<cmd>set ff=unix<cr>', { desc = 'Set File-Format UNIX' })
     k('n', '<leader>fm', '<cmd>set ff=mac<cr>', { desc = 'Set File-Format MAC' })
-    k('n', '<space>', "@=((foldclosed(line('.')) < 0) ? 'zc':'zo')<cr>", { desc = 'Code Fold', noremap = true })
+    k('n', '<space>', 'za', { desc = 'Toggle Fold' })
 end
 
 local function autocmd(cppfilelist, scriptfilelist)
