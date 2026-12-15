@@ -100,7 +100,6 @@ function lsp.load()
                     '--header-insertion=iwyu',
                     '-j=12',
                     '--offset-encoding=utf-16',
-                    '--compile-commands-dir=build',
                     '--query-driver=/usr/bin/g++,/usr/bin/c++',
                 },
                 root_markers = { '.git', '.clangd', },
