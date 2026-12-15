@@ -136,12 +136,14 @@ local function autocmd(cppfilelist, scriptfilelist)
         end,
     })
 
-    -- 仅清理启用了行末空白高亮的文件类型
+    -- 项目未指定行尾空格规则时，按个人文件类型白名单清理
     vim.api.nvim_create_autocmd('BufWritePre', {
         group = editgroup,
-        pattern = '*',
         callback = function()
             if not global:is_filetype(allfiles) then return end
+            local config = vim.b.editorconfig or {}
+            if config.trim_trailing_whitespace ~= nil then return end
+
             local view = vim.fn.winsaveview()
             vim.cmd([[keeppatterns %s/\s\+$//e]])
             vim.fn.winrestview(view)

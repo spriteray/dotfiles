@@ -1,0 +1,28 @@
+# EditorConfig
+root = true
+
+# C / C++
+[*.{c,cc,cpp,cxx,h,hh,hpp,hxx}]
+indent_style = space
+indent_size = 4
+trim_trailing_whitespace = true
+
+# Lua / Python / Shell
+[*.{lua,py,sh}]
+indent_style = space
+indent_size = 4
+trim_trailing_whitespace = true
+
+# CMake
+[{CMakeLists.txt,*.cmake}]
+indent_style = space
+indent_size = 4
+trim_trailing_whitespace = true
+
+# Makefile
+[Makefile]
+indent_style = tab
+
+# Markdown
+[*.md]
+trim_trailing_whitespace = false
