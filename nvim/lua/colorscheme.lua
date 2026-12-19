@@ -45,20 +45,11 @@ function colorscheme.load()
         -- ayu
         'Shatur/neovim-ayu',
 
-        -- gruvbox
-        {
-            'ellisonleao/gruvbox.nvim',
-            dependencies = { 'rktjmp/lush.nvim' },
-        },
-
         -- nord
         'rmehri01/onenord.nvim',
 
         -- molokai
         'tomasr/molokai',
-
-        -- claude
-        'ThorstenRhau/token',
 
         -- catppuccin
         {
