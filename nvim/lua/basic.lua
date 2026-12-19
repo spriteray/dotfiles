@@ -11,7 +11,7 @@ local function options()
     vim.opt.completeopt = { 'menu', 'menuone', 'noselect', 'longest' }
     vim.opt.formatoptions = 'tcqmM'
     vim.opt.smartindent = true
-    vim.opt.whichwrap:append('b,s,<,>,[,],h,l')
+    vim.opt.whichwrap:append('<,>,[,],h,l')
 
     -- ── Tab / 缩进 ─────────────────────────────────────────────────────────────
     vim.opt.tabstop    = 4
@@ -87,7 +87,6 @@ local function keymap()
     k('n', 'gco', function() insert_comment('below') end, { desc = 'Insert comment below' })
     k('n', 'gcO', function() insert_comment('above') end, { desc = 'Insert comment above' })
     k('n', 'gcA', function() insert_comment('end') end, { desc = 'Append comment' })
-    k('n', '<leader>c',  '<cmd>nohls<cr>', { desc = 'Clear HighLight' })
     k('n', '<leader>co', '<cmd>copen<cr>', { desc = 'Open qf Window' })
     k('n', '<leader>cc', '<cmd>cclose<cr>', { desc = 'Close qf Window' })
     k('n', '<leader>fd', '<cmd>set ff=dos<cr>', { desc = 'Set File-Format DOS' })
@@ -153,7 +152,6 @@ local function autocmd(cppfilelist, scriptfilelist)
     -- 恢复上次光标位置
     vim.api.nvim_create_autocmd('BufReadPost', {
         group = editgroup,
-        pattern = '*',
         callback = function()
             local line = vim.fn.line('\'"')
             if line > 0 and line <= vim.fn.line('$') then

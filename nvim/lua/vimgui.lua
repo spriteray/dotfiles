@@ -73,16 +73,11 @@ function vimgui.load(cppfilelist, scriptfilelist)
             dependencies = { 'nvim-tree/nvim-web-devicons' },
             opts = {
                 options = {
-                    theme = 'auto',
                     globalstatus = true,
                     disabled_filetypes = {
-                        winbar = {},
-                        tabline = {},
                         statusline = { 'gitcommit' },
                     },
                 },
-
-                sections = { lualine_c = { 'filename' }, },
 
                 tabline = {
                     lualine_a = {

@@ -12,7 +12,7 @@ local function clangd_switch(split_cmd)
                 vim.notify('LSP error: ' .. tostring(err), vim.log.levels.ERROR)
                 return
             end
-            if result == nil or result == vim.NIL or result == '' then
+            if vim.isnil(result) or result == '' then
                 vim.notify('对应的头文件/源文件未找到', vim.log.levels.WARN)
                 return
             end
@@ -36,8 +36,6 @@ local function diagnostic()
         -- 当前行在下方展开诊断，其他行保留行尾提示
         virtual_text    = { current_line = false },
         virtual_lines   = { current_line = true },
-        underline       = true,
-        update_in_insert = false,
     })
 end
 
@@ -58,13 +56,12 @@ function lsp.setup()
             local map = function(lhs, rhs, desc)
                 vim.keymap.set('n', lhs, rhs, { buffer = ev.buf, desc = 'LSP: ' .. desc })
             end
-            map('<leader>cr', vim.lsp.buf.rename,       'Rename Symbol')
             map('gd', vim.lsp.buf.definition,           'Goto Definition')
             map('gD', vim.lsp.buf.declaration,          'Goto Declaration')
 
             local client = vim.lsp.get_client_by_id(ev.data.client_id)
             if client and client.name == 'clangd' then
-                vim.keymap.set({ 'n', 'x' }, '<leader>cf', function()
+                vim.keymap.set({ 'n', 'x' }, 'grf', function()
                     -- 字符选区和块选区都按整行格式化
                     local mode = vim.fn.mode()
                     if mode == 'v' or mode == vim.keycode('<C-v>') then

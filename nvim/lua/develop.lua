@@ -111,10 +111,10 @@ function develop.load(cppfilelist)
                 vim.g.asyncrun_bell = 1
             end,
             keys = {
-                { '<F10>', ':call asyncrun#quickfix_toggle(6)<cr>', mode = 'n', desc = 'AsyncQuickfix',          noremap = true, silent = true },
-                { '<F7>',  ':AsyncRun ./buildproject.sh<cr>',       mode = 'n', desc = 'AsyncBuild',             noremap = true, silent = true },
-                { '<F8>',  ':AsyncRun ./buildproject.sh -e<cr>',    mode = 'n', desc = 'AsyncBuildExportConfig', noremap = true, silent = true },
-                { '<F9>',  ':AsyncRun ./buildproject.sh -s<cr>',    mode = 'n', desc = 'AsyncBuildSqlbind',      noremap = true, silent = true },
+                { '<F7>',  '<cmd>AsyncRun ./buildproject.sh<cr>',       desc = 'AsyncBuild',             silent = true },
+                { '<F8>',  '<cmd>AsyncRun ./buildproject.sh -e<cr>',    desc = 'AsyncBuildExportConfig', silent = true },
+                { '<F9>',  '<cmd>AsyncRun ./buildproject.sh -s<cr>',    desc = 'AsyncBuildSqlbind',      silent = true },
+                { '<F10>', '<cmd>call asyncrun#quickfix_toggle(6)<cr>', desc = 'AsyncQuickfix',          silent = true },
             },
         },
 
@@ -140,9 +140,6 @@ function develop.load(cppfilelist)
                                 nvim_lsp = '●',
                             },
                         }),
-                    },
-                    snippet = {
-                        expand = function(args) vim.snippet.expand(args.body) end,
                     },
                     mapping = cmp.mapping.preset.insert({
                         ['<C-b>']     = cmp.mapping.scroll_docs(-4),

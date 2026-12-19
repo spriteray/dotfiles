@@ -10,7 +10,7 @@ local profile = {
 }
 
 -- ── 文件类型 ───────────────────────────────────────────────────────────────
-local cppfilelist    = { 'cpp', 'c', 'h', 'cc', 'hpp', 'objc' }
+local cppfilelist    = { 'cpp', 'c', 'objc' }
 local scriptfilelist = { 'python', 'lua', 'cmake', 'sh' }
 
 -- ── 插件根目录 ─────────────────────────────────────────────────────────────
