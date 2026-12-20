@@ -83,7 +83,7 @@ function vimgui.load(cppfilelist, scriptfilelist)
                     lualine_a = {
                         {
                             'buffers',
-                            mode = 2, -- 0: 只显示文件名, 2: 编号 + 文件名
+                            mode = 4, -- Buffer 真实编号 + 文件名
                             symbols = {
                                 modified = ' ●',
                                 alternate_file = '',
