@@ -73,6 +73,7 @@ function vimgui.load(cppfilelist, scriptfilelist)
             dependencies = { 'nvim-tree/nvim-web-devicons' },
             opts = {
                 options = {
+                    theme = require('colorscheme').lualine_theme,
                     globalstatus = true,
                     disabled_filetypes = {
                         statusline = { 'gitcommit' },

@@ -1,6 +1,7 @@
 local colorscheme = {}
 
 -- ── 内部状态 ───────────────────────────────────────────────────────────────
+local schemes = {}
 local applying = false
 
 -- ── 插件列表 ───────────────────────────────────────────────────────────────
@@ -61,10 +62,21 @@ function colorscheme.load()
 end
 
 -- ── 按当前 background 应用配色 ───────────────────────────────────────────
-local function apply_by_background(schemes)
+local function current_scheme()
+    local entry = schemes[vim.o.background] or schemes.light or schemes.dark
+    return type(entry) == 'table' and entry or { scheme = entry }
+end
+
+-- 手动切换到其他配色时仍由 lualine 自动选择主题。
+function colorscheme.lualine_theme()
+    local entry = current_scheme()
+    return entry.scheme == vim.g.colors_name and entry.lualine or 'auto'
+end
+
+local function apply_by_background()
     if applying then return end
 
-    local target_scheme = schemes[vim.o.background] or schemes.light or schemes.dark
+    local target_scheme = current_scheme().scheme
     if not target_scheme then return end
 
     applying = true
@@ -77,18 +89,20 @@ local function apply_by_background(schemes)
 end
 
 -- ── 应用配色（随终端 background 自动切换） ────────────────────────────────
-function colorscheme.apply_scheme(schemes)
+function colorscheme.apply_scheme(config)
+    schemes = config
     local group = vim.api.nvim_create_augroup('UserColorScheme', { clear = true })
 
     -- 监听终端 OSC 11 探测结果及运行中切深/浅色
     vim.api.nvim_create_autocmd('OptionSet', {
         group    = group,
         pattern  = 'background',
-        callback = function() apply_by_background(schemes) end,
+        nested   = true, -- 允许 ColorScheme 事件通知 lualine
+        callback = apply_by_background,
     })
 
     -- 启动时按当前默认 background 先应用一次
-    apply_by_background(schemes)
+    apply_by_background()
 end
 
 return colorscheme

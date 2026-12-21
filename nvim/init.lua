@@ -4,7 +4,7 @@ local scheme = require('colorscheme')
 -- ── 个人配置 ──────────────────────────────────────────────────────────────
 local profile = {
     color_scheme = {
-        light = 'solarized',
+        light = { scheme = 'solarized', lualine = 'solarized_light' },
         dark  = 'catppuccin-mocha',
     },
 }
